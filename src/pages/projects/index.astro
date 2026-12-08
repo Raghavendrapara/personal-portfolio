@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import { getProjects, longDate } from '../../lib';
+import { getProjects, longDate, url } from '../../lib';
 const projects = await getProjects();
 ---
 <Base title="Projects" description="Case studies of systems I have built: architecture, trade-offs and what I would change.">
@@ -12,7 +12,7 @@ const projects = await getProjects();
   <ul class="cards">
     {projects.map((p) => (
       <li class="card">
-        <a href={`/projects/${p.id}`} class="card-link">
+        <a href={url(`/projects/${p.id}`)} class="card-link">
           <h2>{p.data.name}</h2>
           <p>{p.data.description}</p>
           <p class="meta">{p.data.stack}</p>

@@ -1,4 +1,5 @@
 ---
+import { url } from '../lib';
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
@@ -11,6 +12,8 @@ const { title, description = site.description, type = 'website' } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
+// Vercel sets VERCEL=1 at build time; GitHub Pages builds skip the Vercel-only scripts.
+const onVercel = !!process.env.VERCEL;
 ---
 <!doctype html>
 <html lang="en">
@@ -20,9 +23,9 @@ const year = new Date().getFullYear();
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={url("/rss.xml")} />
+    <link rel="sitemap" href={url("/sitemap-index.xml")} />
     <meta name="color-scheme" content="light dark" />
     <meta property="og:type" content={type} />
     <meta property="og:title" content={fullTitle} />
@@ -43,9 +46,9 @@ const year = new Date().getFullYear();
     </main>
     <footer class="wrap footer">
       <span>© {year} {site.name}</span>
-      <a href="/rss.xml">RSS</a>
+      <a href={url("/rss.xml")}>RSS</a>
     </footer>
-    <Analytics />
-    <SpeedInsights />
+    {onVercel && <Analytics />}
+    {onVercel && <SpeedInsights />}
   </body>
 </html>

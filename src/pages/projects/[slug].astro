@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
-import { getProjects, longDate } from '../../lib';
+import { getProjects, longDate, url } from '../../lib';
 
 export async function getStaticPaths() {
   const projects = await getProjects();
@@ -14,7 +14,7 @@ const d = entry.data;
 ---
 <Base title={d.name} description={d.description} type="article">
   <article class="post">
-    <a href="/projects" class="back">← All projects</a>
+    <a href={url("/projects")} class="back">← All projects</a>
     <h1>{d.title}</h1>
     <p class="post-meta">
       <time datetime={d.date.toISOString()}>{longDate(d.date)}</time>

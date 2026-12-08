@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { externalWriting } from '../site';
-import { getProjectsByDate, longDate } from '../lib';
+import { getProjectsByDate, longDate, url } from '../lib';
 const posts = await getProjectsByDate();
 ---
 <Base title="Writing" description="Case studies and essays.">
@@ -13,7 +13,7 @@ const posts = await getProjectsByDate();
   <h2 class="label">On this site</h2>
   <ul class="wlist wide">
     {posts.map((p) => (
-      <li><span class="wdate">{longDate(p.data.date)}</span><a href={`/projects/${p.id}`}>{p.data.title}</a></li>
+      <li><span class="wdate">{longDate(p.data.date)}</span><a href={url(`/projects/${p.id}`)}>{p.data.title}</a></li>
     ))}
   </ul>
   <h2 class="label">Elsewhere</h2>

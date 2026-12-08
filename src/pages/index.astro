@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { site, intro, summary, socials, experience, externalWriting, extraProjects } from '../site';
-import { getProjects, getProjectsByDate, shortDate } from '../lib';
+import { getProjects, getProjectsByDate, shortDate, url } from '../lib';
 
 const projects = await getProjects();
 const writing = await getProjectsByDate();
@@ -29,7 +29,7 @@ const initials = site.name.split(' ').map((w) => w[0]).filter((_, i, a) => i ===
 
       <div class="socials">
         {socials.map((s) => (
-          <a href={s.href} aria-label={s.label} title={s.label} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
+          <a href={s.href.startsWith("/") ? url(s.href) : s.href} aria-label={s.label} title={s.label} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener">
             <Icon name={s.icon} />
           </a>
         ))}
@@ -38,7 +38,7 @@ const initials = site.name.split(' ').map((w) => w[0]).filter((_, i, a) => i ===
 
     <div class="hero-photo">
       {site.photo
-        ? <img src={site.photo} alt={site.name} width="240" height="320" loading="eager" />
+        ? <img src={url(site.photo)} alt={site.name} width="240" height="320" loading="eager" />
         : <div class="photo-fallback" aria-hidden="true"><span>{initials}</span></div>}
     </div>
   </section>
@@ -51,7 +51,7 @@ const initials = site.name.split(' ').map((w) => w[0]).filter((_, i, a) => i ===
           <li>
             <span class="pmark" aria-hidden="true">{p.data.name[0]}</span>
             <div>
-              <a class="ptitle" href={`/projects/${p.id}`}>{p.data.name}<Icon name="arrow" size={12} /></a>
+              <a class="ptitle" href={url(`/projects/${p.id}`)}>{p.data.name}<Icon name="arrow" size={12} /></a>
               <p class="pblurb">{p.data.blurb}</p>
             </div>
           </li>
@@ -74,7 +74,7 @@ const initials = site.name.split(' ').map((w) => w[0]).filter((_, i, a) => i ===
         {writing.map((w) => (
           <li>
             <span class="wdate">{shortDate(w.data.date)}</span>
-            <a href={`/projects/${w.id}`}>{w.data.title.split(':')[0]}: case study</a>
+            <a href={url(`/projects/${w.id}`)}>{w.data.title.split(':')[0]}: case study</a>
           </li>
         ))}
         {externalWriting.map((w) => (
@@ -100,6 +100,6 @@ const initials = site.name.split(' ').map((w) => w[0]).filter((_, i, a) => i ===
         </li>
       ))}
     </ul>
-    <p class="more"><a href="/resume.pdf">Full resume (PDF)<Icon name="arrow" size={12} /></a></p>
+    <p class="more"><a href={url("/resume.pdf")}>Full resume (PDF)<Icon name="arrow" size={12} /></a></p>
   </section>
 </Base>

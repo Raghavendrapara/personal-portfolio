@@ -1,9 +1,10 @@
 ---
+import { url } from '../lib';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Not found">
   <section class="page-head">
     <h1>Page not found</h1>
-    <p class="muted">That link has moved or never existed. <a href="/">Go home</a>.</p>
+    <p class="muted">That link has moved or never existed. <a href={url("/")}>Go home</a>.</p>
   </section>
 </Base>

@@ -16,3 +16,6 @@ export const shortDate = (d: Date) =>
 
 export const longDate = (d: Date) =>
   d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// Prefix an internal path with the deploy base ('/' on Vercel, '/personal-portfolio/' on GitHub Pages).
+export const url = (path: string) => import.meta.env.BASE_URL.replace(/\/$/, '') + (path.startsWith('/') ? path : `/${path}`);

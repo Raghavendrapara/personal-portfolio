@@ -1,15 +1,16 @@
 ---
+import { url } from '../lib';
 import { site } from '../site';
 const path = Astro.url.pathname;
 const nav = [
-  { label: 'projects', href: '/projects' },
-  { label: 'writing', href: '/writing' },
-  { label: 'resume', href: '/resume.pdf' },
+  { label: 'projects', href: url('/projects') },
+  { label: 'writing', href: url('/writing') },
+  { label: 'resume', href: url('/resume.pdf') },
 ];
 ---
 <header class="topbar">
   <div class="wrap topbar-inner">
-    <a href="/" class="brand"><span class="full">{site.name}</span><span class="short">{site.shortName}</span></a>
+    <a href={url("/")} class="brand"><span class="full">{site.name}</span><span class="short">{site.shortName}</span></a>
     <nav class="topnav" aria-label="Main">
       {nav.map((n) => (
         <a href={n.href} class:list={[{ active: path.startsWith(n.href) }]}>{n.label}</a>
