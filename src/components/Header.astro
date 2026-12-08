@@ -1,0 +1,32 @@
+---
+import { site } from '../site';
+const path = Astro.url.pathname;
+const nav = [
+  { label: 'projects', href: '/projects' },
+  { label: 'writing', href: '/writing' },
+  { label: 'resume', href: '/resume.pdf' },
+];
+---
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a href="/" class="brand"><span class="full">{site.name}</span><span class="short">{site.shortName}</span></a>
+    <nav class="topnav" aria-label="Main">
+      {nav.map((n) => (
+        <a href={n.href} class:list={[{ active: path.startsWith(n.href) }]}>{n.label}</a>
+      ))}
+      <span class="divider" aria-hidden="true"></span>
+      <span class="clock" data-tz={site.timeZone} title="My local time">
+        <time id="local-time">--:--</time>
+        <span class="faint">{site.location}</span>
+      </span>
+    </nav>
+  </div>
+</header>
+<script>
+  const el = document.getElementById('local-time');
+  const tz = (el?.parentElement as HTMLElement | null)?.dataset.tz ?? 'Asia/Kolkata';
+  const fmt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: tz });
+  const tick = () => { if (el) el.textContent = fmt.format(new Date()); };
+  tick();
+  setInterval(tick, 30_000);
+</script>

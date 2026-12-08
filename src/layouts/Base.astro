@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
+import SpeedInsights from '@vercel/speed-insights/astro';
+import Header from '../components/Header.astro';
+import { site } from '../site';
+
+interface Props { title?: string; description?: string; type?: 'website' | 'article' }
+const { title, description = site.description, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} · ${site.name}` : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'Person', name: site.name,
+      jobTitle: 'Software Engineer', url: Astro.site?.toString(),
+      sameAs: ['https://github.com/Raghavendrapara', 'https://in.linkedin.com/in/raghavendra-singh-chauhan-474a7b155', 'https://raghavthinks.substack.com'],
+    })} />
+  </head>
+  <body>
+    <Header />
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap footer">
+      <span>© {year} {site.name}</span>
+      <a href="/rss.xml">RSS</a>
+    </footer>
+    <Analytics />
+    <SpeedInsights />
+  </body>
+</html>

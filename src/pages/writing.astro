@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { externalWriting } from '../site';
+import { getProjectsByDate, longDate } from '../lib';
+const posts = await getProjectsByDate();
+---
+<Base title="Writing" description="Case studies and essays.">
+  <section class="page-head">
+    <h1>Writing</h1>
+    <p class="muted">Engineering case studies live here. Essays on life, the world and business go out on Substack.</p>
+  </section>
+  <h2 class="label">On this site</h2>
+  <ul class="wlist wide">
+    {posts.map((p) => (
+      <li><span class="wdate">{longDate(p.data.date)}</span><a href={`/projects/${p.id}`}>{p.data.title}</a></li>
+    ))}
+  </ul>
+  <h2 class="label">Elsewhere</h2>
+  <ul class="wlist wide">
+    {externalWriting.map((w) => (
+      <li><span class="wdate">Substack</span><a href={w.href} target="_blank" rel="noopener">{w.title}<Icon name="arrow" size={12} /></a></li>
+    ))}
+  </ul>
+</Base>

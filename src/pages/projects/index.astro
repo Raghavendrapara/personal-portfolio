@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import { getProjects, longDate } from '../../lib';
+const projects = await getProjects();
+---
+<Base title="Projects" description="Case studies of systems I have built: architecture, trade-offs and what I would change.">
+  <section class="page-head">
+    <h1>Projects</h1>
+    <p class="muted">Case studies of systems I have built: the problem, the architecture, the trade-offs and what I would do next.</p>
+  </section>
+  <ul class="cards">
+    {projects.map((p) => (
+      <li class="card">
+        <a href={`/projects/${p.id}`} class="card-link">
+          <h2>{p.data.name}</h2>
+          <p>{p.data.description}</p>
+          <p class="meta">{p.data.stack}</p>
+          <p class="meta faint">{longDate(p.data.date)}</p>
+        </a>
+        {p.data.repo && <a class="card-repo" href={p.data.repo} target="_blank" rel="noopener">Code<Icon name="arrow" size={12} /></a>}
+      </li>
+    ))}
+  </ul>
+</Base>
